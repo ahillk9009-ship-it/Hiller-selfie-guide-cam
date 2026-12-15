@@ -1364,6 +1364,9 @@ body[data-gender="rear"] .preset.is-on {
   transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .sheet-wrap.open .sheet { transform: translateY(0); }
+/* v1.9.3 — 시트는 세로 스크롤이 기본값이다. 어떤 카드·버튼도 flex 축소로
+   높이가 눌리지 않게 고정해, 촬영한 사진이 얇은 막대처럼 찌그러지지 않게 한다. */
+.sheet > * { flex: 0 0 auto; }
 
 .grabber {
   width: 44px;
@@ -1406,15 +1409,25 @@ body[data-gender="rear"] .preset.is-on {
 }
 
 .shot-frame {
+  flex: 0 0 auto;
   border-radius: 14px;
   overflow: hidden;
   background: #05070a;
   border: 1px solid var(--hk-line);
+  min-height: 260px;
   max-height: 52dvh;
   display: grid;
   place-items: center;
+  align-content: center;
 }
-.shot-frame img { width: 100%; height: auto; max-height: 52dvh; object-fit: contain; display: block; }
+.shot-frame img {
+  width: 100%;
+  height: auto;
+  max-height: 52dvh;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
 .sheet-meta {
   font-size: 9.5px;
   letter-spacing: 0.02em;
@@ -1462,6 +1475,8 @@ body[data-gender="rear"] .sheet .btn.primary {
   font-weight: 600;
   border-color: rgba(255, 255, 255, 0.1);
 }
+/* 시트 바로 아래에 놓인 버튼(.btn 은 flex: 1)도 축소되지 않게 */
+.sheet > .btn { flex: 0 0 auto; }
 
 .switch {
   display: flex;
