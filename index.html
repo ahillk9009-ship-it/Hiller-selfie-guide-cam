@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<title>HILLER CAM · 셀카 가이드 카메라</title>
+<meta name="description" content="남자 8종·여자 8종·후면 15종(총 31종) 셀카 구도 가이드. 3:4·9:16·1:1 비율 전환, 0.6x~2x 렌즈 배율, HD·FHD·UHD 화질 선택, 실시간 기울기 센서로 눈높이·발끝선·지평선을 맞춰주는 카메라. 틱톡 카메라식 피부 보정(잡티·톤업·주름완화·생기) + 얼굴라인·눈·코·인중 미세 보정">
+<meta name="theme-color" content="#080A0E">
+<meta name="application-name" content="HILLER CAM">
+
+<!-- 카톡·인스타·라인 링크 미리보기 (OG / Twitter) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hiller">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="Hiller 셀카 가이드 · 실시간 각도·얼굴 비율 카메라">
+<meta property="og:description" content="눈높이·턱선·어깨선을 화면에 겹쳐 보여주는 셀카 카메라. 남자 8 · 여자 8 · 후면 15 프리셋, 3:4·9:16·1:1, 실시간 기울기 센서, 틱톡식 피부 보정까지.">
+<meta property="og:url" content="https://ahillk9009-ship-it.github.io/Hiller-selfie-guide-cam/">
+<meta property="og:image" content="https://ahillk9009-ship-it.github.io/Hiller-selfie-guide-cam/og-cover.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hiller 셀카 가이드 — 실시간 각도·얼굴 비율 카메라">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hiller 셀카 가이드 · 실시간 각도·얼굴 비율 카메라">
+<meta name="twitter:description" content="남자 8 · 여자 8 · 후면 15 프리셋과 실시간 기울기 센서로 구도를 잡아주는 셀카 카메라">
+<meta name="twitter:image" content="https://ahillk9009-ship-it.github.io/Hiller-selfie-guide-cam/og-cover.png">
+<meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="HILLER CAM">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+<link rel="stylesheet" href="./styles.css?v=1.8.1">
+</head>
+<body data-gender="man" data-ratio="3-4">
+
+<!-- 아이콘 스프라이트 · 24×24 · stroke 1.5 · currentColor -->
+<svg class="hk-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="i-tab-man" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="8.4" r="3.3"/>
+    <path d="M5.6 20.2c.5-3.5 3-5.3 6.4-5.3s5.9 1.8 6.4 5.3"/>
+    <path d="M9.4 8.1h1M13.6 8.1h1"/></symbol>
+  <symbol id="i-tab-woman" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="8.4" r="3.1"/>
+    <path d="M8.9 8.9c-.8-2.6.5-4.9 3.1-4.9s3.9 2.3 3.1 4.9"/>
+    <path d="M8.9 8.2c-.9.9-1.2 2.2-.7 3.4M15.1 8.2c.9.9 1.2 2.2.7 3.4"/>
+    <path d="M5.6 20.2c.5-3.5 3-5.3 6.4-5.3s5.9 1.8 6.4 5.3"/></symbol>
+  <symbol id="i-tab-rear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3.6 8.4h3.1l1.5-2.3h7.6l1.5 2.3h3.1v10.2H3.6z"/>
+    <circle cx="12" cy="13.4" r="3.3"/>
+    <path d="M16.7 10.6h1.5M6 10.6h1.2"/></symbol>
+  <symbol id="i-angle-front" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="9.6" r="3.4"/>
+    <path d="M2.6 9.6h4.2M17.2 9.6h4.2"/>
+    <path d="M2.6 7.6v4M21.4 7.6v4"/>
+    <path d="M5.8 20.4c.7-3.2 3.1-4.9 6.2-4.9s5.5 1.7 6.2 4.9"/></symbol>
+  <symbol id="i-angle-side" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="10.6" cy="9.4" r="3.4"/>
+    <path d="M5.2 20.4c.8-2.9 2.9-4.5 5.4-4.5 2.1 0 3.8.9 4.9 2.5"/>
+    <path d="M16.6 5.9a7.6 7.6 0 0 1 1.9 5.1"/>
+    <path d="M16.6 5.9l-.2 1.9M16.6 5.9l1.9.3"/></symbol>
+  <symbol id="i-angle-low" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="8.8" r="3.7"/>
+    <path d="M6.6 20.6 12 18.4l5.4 2.2"/>
+    <path d="M8.9 15.4l.8-1.9M12 15.7v-2M15.1 15.4l-.8-1.9"/>
+    <path d="M3.2 8.8h1.7M19.1 8.8h1.7"/></symbol>
+  <symbol id="i-angle-turn45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4.4 18.8 19.6 5.4" stroke-dasharray="1.7 2.5"/>
+    <circle cx="11.8" cy="11.4" r="3.3"/>
+    <path d="M5.4 13.2 11.2 9.9"/>
+    <path d="M5.4 13.2l1.8-.1M5.4 13.2l.4-1.8"/></symbol>
+  <symbol id="i-mirror-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="5.8" y="3.4" width="12.4" height="17.2" rx="2.2"/>
+    <circle cx="12" cy="8.2" r="2.2"/>
+    <path d="M8.8 15.3c.5-1.9 1.7-2.9 3.2-2.9s2.7 1 3.2 2.9"/>
+    <path d="M10.6 15.2v3.4M13.4 15.2v3.4"/></symbol>
+  <symbol id="i-cafe-half" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 9.6h8.2v3.9a4.1 4.1 0 0 1-8.2 0z"/>
+    <path d="M14.2 10.7h1.6a1.9 1.9 0 0 1 0 3.8h-1.6"/>
+    <path d="M4.8 18.6h11.6"/>
+    <path d="M8.1 6c.6-.6.6-1.3 0-1.9M11.6 6c.6-.6.6-1.3 0-1.9"/></symbol>
+  <symbol id="i-angle-high" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="3.5"/>
+    <path d="M12 2.8v3.4M9.6 4.6 12 2.2l2.4 2.4"/>
+    <path d="M5.2 19.6c1.4-2 3.7-3 6.8-3s5.4 1 6.8 3"/></symbol>
+  <symbol id="i-angle-tilt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="11.6" cy="9.8" r="3.3"/>
+    <path d="M5.2 15.4 18.4 11.9"/>
+    <path d="M6.2 20.2c1.1-2.1 3-3.1 5.4-3.1s4.3 1 5.4 3.1"/></symbol>
+  <symbol id="i-angle-closeup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 8.2V4.4h3.8M20 8.2V4.4h-3.8M4 15.8v3.8h3.8M20 15.8v3.8h-3.8"/>
+    <circle cx="12" cy="12" r="3.6"/>
+    <path d="M10.2 11.6h.9M12.9 11.6h.9"/></symbol>
+  <symbol id="i-rear-land" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3.4" y="5.6" width="17.2" height="12.8" rx="2.2"/>
+    <path d="M3.4 14.8 7.9 11l3.5 2.6 3.1-2.3 5.9 4.3"/>
+    <circle cx="8.3" cy="9" r="1.2"/></symbol>
+  <symbol id="i-rear-food" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12.4" cy="12.4" r="5.4"/>
+    <circle cx="12.4" cy="12.4" r="2.5"/>
+    <path d="M5.4 4.6v4.2M4.2 4.6v2.2c0 .7.5 1.2 1.2 1.2s1.2-.5 1.2-1.2V4.6"/>
+    <path d="M3 16.6c.8.6 1.6.9 2.4.9"/></symbol>
+  <symbol id="i-rear-walk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="13.6" cy="5.4" r="1.9"/>
+    <path d="M12.1 8.4 10.4 13.6l2.4 2.1-1.4 4"/>
+    <path d="M10.4 13.6 7.4 15.1M13.6 9.4l2.9 1.6"/>
+    <path d="M3.2 8.6h2.4M2.6 12h2M3.2 15.4h2.4"/></symbol>
+  <symbol id="i-rear-backlight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="7.6" r="2.8"/>
+    <path d="M12 1.9v1.6M6.4 4l1.1 1.1M17.6 4l-1.1 1.1M3.4 7.6h1.6M19 7.6h1.6"/>
+    <path d="M6.4 20.4c1-3.2 3.2-4.9 5.6-4.9s4.6 1.7 5.6 4.9"/></symbol>
+  <symbol id="i-beauty-smooth" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3.6c3.2 3.5 5.2 6.2 5.2 8.9a5.2 5.2 0 0 1-10.4 0c0-2.7 2-5.4 5.2-8.9z"/>
+    <path d="M9.7 13.3a2.5 2.5 0 0 0 2.3 2.5"/></symbol>
+  <symbol id="i-beauty-tone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="4.1"/>
+    <path d="M12 3.2v2.2M12 18.6v2.2M3.2 12h2.2M18.6 12h2.2M5.8 5.8l1.6 1.6M16.6 16.6l1.6 1.6M18.2 5.8l-1.6 1.6M7.4 16.6l-1.6 1.6"/></symbol>
+  <symbol id="i-beauty-wrinkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3.8 8.4c2.1-1.6 4.2-1.6 6.3 0s4.2 1.6 6.3 0 3.8-1.1 3.8-1.1"/>
+    <path d="M3.8 13c2.1-1.6 4.2-1.6 6.3 0s4.2 1.6 6.3 0 3.8-1.1 3.8-1.1"/>
+    <path d="M3.8 17.6c2.1-1.6 4.2-1.6 6.3 0s4.2 1.6 6.3 0 3.8-1.1 3.8-1.1"/></symbol>
+  <symbol id="i-beauty-glow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 4.3c1.9 2.3 3.3 3.5 4.4 4.6a4.6 4.6 0 0 1-6.5 6.5c-1.1-1.1-2.3-2.5-4.6-4.4"/>
+    <path d="M17.6 3.2l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7z"/></symbol>
+  <symbol id="i-beauty-jaw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6.4 4.9c-.5 6 1.5 10.6 5.6 13.9 4.1-3.3 6.1-7.9 5.6-13.9"/>
+    <path d="M9.3 13.4c1.6 2.3 3.8 2.3 5.4 0"/>
+    <path d="M3.4 11.4l1.9 1.1M20.6 11.4l-1.9 1.1"/></symbol>
+  <symbol id="i-beauty-eyes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3.6 12c2-2.9 4.9-4.5 8.4-4.5s6.4 1.6 8.4 4.5c-2 2.9-4.9 4.5-8.4 4.5S5.6 14.9 3.6 12z"/>
+    <circle cx="12" cy="12" r="2.4"/><path d="M12 4.6V2.6M12 21.4v-2"/></symbol>
+  <symbol id="i-beauty-nose" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10.8 3.8v6.9c0 2.4-1.2 3.1-2.4 4.2-1.2 1.1-.4 3 1.6 3h5.2"/>
+    <path d="M13.2 17.9h-3.2"/></symbol>
+  <symbol id="i-beauty-philtrum" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8.4 5.4c.4 1.9 1.7 3 3.6 3s3.2-1.1 3.6-3"/><path d="M12 8.6v3.2"/>
+    <path d="M9 13.6c1.9-.8 4.1-.8 6 0"/><path d="M9.4 16.6c1.7.8 3.5.8 5.2 0"/><path d="M12 18.4v2"/></symbol>
+  <symbol id="i-rail-beauty" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3.6c3 3.4 4.8 5.9 4.8 8.4a4.8 4.8 0 0 1-9.6 0c0-2.5 1.8-5 4.8-8.4z"/>
+    <path d="M9.9 12.6a2.3 2.3 0 0 0 2.1 2.3"/></symbol>
+  <symbol id="i-rail-flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20.2 11.1a8.3 8.3 0 0 0-14.8-3.9"/>
+    <path d="M3.8 12.9a8.3 8.3 0 0 0 14.8 3.9"/>
+    <path d="M20.2 4.6v4.1h-4.1M3.8 19.4v-4.1h4.1"/></symbol>
+  <symbol id="i-rail-mirror" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2.8v18.4" stroke-dasharray="2 2.6"/>
+    <path d="M8.2 8.2 4.4 12l3.8 3.8"/>
+    <path d="M15.8 8.2 19.6 12l-3.8 3.8"/></symbol>
+  <symbol id="i-rail-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3.4" y="3.4" width="17.2" height="17.2" rx="2.4"/>
+    <path d="M9.1 3.4v17.2M14.9 3.4v17.2M3.4 9.1h17.2M3.4 14.9h17.2"/></symbol>
+  <symbol id="i-rail-level" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3.2" y="8.2" width="17.6" height="7.6" rx="3.8"/>
+    <circle cx="12" cy="12" r="2.1"/>
+    <path d="M12 8.2v1.5M12 14.3v1.5M6 12h1.6M16.4 12H18"/></symbol>
+  <symbol id="i-rail-overlay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3.4" y="3.4" width="11.6" height="15.6" rx="2.2"/>
+    <circle cx="9.2" cy="8.6" r="1.9"/>
+    <path d="M3.4 15.9 7.1 12.4l4.1 2.8"/>
+    <path d="M15.6 7.4h5M15.6 11h5M15.6 14.6h3.2"/></symbol>
+  <symbol id="i-rail-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3.4v10.2"/>
+    <path d="M8.5 6.9 12 3.4l3.5 3.5"/>
+    <path d="M6.4 12.4H5.1c-.6 0-1 .5-1 1v6.2c0 .6.4 1 1 1h13.8c.6 0 1-.4 1-1v-6.2c0-.5-.4-1-1-1h-1.3"/></symbol>
+  <symbol id="i-rail-tune" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3.4 7.4h8.2M17.2 7.4h3.4M3.4 16.6h3.6M12.6 16.6h8"/>
+    <circle cx="14.4" cy="7.4" r="2.4"/>
+    <circle cx="9.4" cy="16.6" r="2.4"/></symbol>
+  <symbol id="i-rail-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6.2 6.2 17.8 17.8M17.8 6.2 6.2 17.8"/></symbol>
+  <symbol id="i-rail-timer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="13.2" r="6.9"/>
+    <path d="M12 9.6v3.8l2.3 1.4M9.6 3.2h4.8"/>
+    <path d="M18.6 6.4l1.2 1.2"/></symbol>
+  <symbol id="i-mark-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="8.2"/>
+    <circle cx="12" cy="12" r="3.4"/>
+    <path d="M12 3.8v2.2M12 18v2.2M3.8 12h2.2M18 12h2.2"/>
+    <path d="M6.2 6.2 7.8 7.8M16.2 16.2l1.6 1.6"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.6v9.6"/><path d="M8.4 9.6 12 13.2l3.6-3.6"/><path d="M4.6 15.8v3c0 .6.4 1 1 1h12.8c.6 0 1-.4 1-1v-3"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.2 4.4H19v4.8"/><path d="M19 4.4l-6.6 6.6"/><path d="M9.4 5.6H6.2c-.9 0-1.6.7-1.6 1.6v10.6c0 .9.7 1.6 1.6 1.6h10.6c.9 0 1.6-.7 1.6-1.6v-3.2"/></symbol>
+</svg>
+
+<div class="app" id="app">
+
+  <!-- ─────────── 뷰파인더 ─────────── -->
+  <section class="vf" id="vf">
+    <div class="frame" id="frame">
+      <video id="video" class="cam" playsinline autoplay muted></video>
+      <canvas id="beautyGl" class="beauty-gl" aria-hidden="true"></canvas>
+      <div class="beauty-soft" id="beautySoft" aria-hidden="true"></div>
+      <div class="beauty-glow" id="beautyGlow" aria-hidden="true"></div>
+      <img id="ghost" class="ghost" alt="" aria-hidden="true" decoding="async">
+      <div class="vf-scrim" aria-hidden="true"></div>
+      <svg id="guide" class="guide" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+      <!-- 좌측 엣지: 렌즈 배럴 눈금 (장식) -->
+      <div class="edge" aria-hidden="true">
+        <span class="n">2x</span><span class="ticks"></span>
+        <span class="n on">1x</span><span class="ticks"></span>
+        <span class="n">.6</span>
+      </div>
+      <div class="shot-busy" id="shotBusy" hidden role="status" aria-live="polite">
+        <span class="sp" aria-hidden="true"></span>
+        <span id="shotBusyTx">보정 중…</span>
+      </div>
+    </div>
+
+    <!-- HUD · 3줄 고정: 프리셋 / 측정값 / 촬영 스펙 -->
+    <div class="hud-top">
+      <div class="hud-row">
+        <span class="pill pill-preset"><span class="dot" aria-hidden="true"></span><span id="pillPreset">남자 · 눈높이 정면</span></span>
+        <span class="badge" id="angleBadge" hidden>ANGLE OK</span>
+      </div>
+      <div class="hud-row hud-read">
+        <span class="hud-mono mono" id="pillSpec">CAM 0° · EYE 36%</span>
+        <span class="hud-mono mono" id="pillSensor">SENSOR OFF</span>
+      </div>
+      <div class="hud-row hud-tags">
+        <span class="hud-mono mono dim" id="pillCam">3:4 · 3072×4096 · 1.0x</span>
+        <span class="hud-mono mono dim" id="pillLens"></span>
+      </div>
+      <div class="hud-row coach-row" id="coachRow" hidden>
+        <span class="coach-pill" id="coachPill" role="status" aria-live="polite">
+          <b class="mono" id="coachScore">--</b>
+          <span class="coach-hint" id="coachHint">얼굴을 가이드 안에 맞춰 주세요</span>
+          <span class="coach-light" id="coachLight" hidden></span>
+        </span>
+      </div>
+      <button class="suggest" id="zoomSuggest" type="button" hidden>추천 2x · 탭하여 적용</button>
+    </div>
+
+    <!-- 우측 레일 -->
+    <div class="rail">
+      <button class="rb rb-beauty" id="btnBeauty" type="button" title="피부 보정 · 뷰티" aria-label="피부 보정" aria-pressed="true" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rail-beauty"/></svg>
+      </button>
+      <button class="rb" id="btnFlip" type="button" title="전면·후면 전환" aria-label="전면·후면 전환">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rail-flip"/></svg>
+      </button>
+      <button class="rb is-on" id="btnMirror" type="button" title="좌우 반전" aria-label="좌우 반전">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rail-mirror"/></svg>
+      </button>
+      <button class="rb" id="btnFlipGuide" type="button" title="가이드 방향 반전 (좌↔우)" aria-label="가이드 방향 반전" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rail-overlay"/></svg>
+      </button>
+      <button class="rb" id="btnGrid" type="button" title="3분할 격자" aria-label="3분할 격자">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rail-grid"/></svg>
+      </button>
+      <button class="rb" id="btnSensor" type="button" title="기울기 센서" aria-label="기울기 센서">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rail-level"/></svg>
+      </button>
+      <button class="rb is-on" id="btnGhost" type="button" title="예시 셀카 고스트" aria-label="예시 셀카 고스트" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-angle-closeup"/></svg>
+      </button>
+      <button class="rb" id="btnShareApp" type="button" title="앱 공유" aria-label="앱 공유하기">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rail-share"/></svg>
+      </button>
+      <button class="rb" id="btnInfo" type="button" title="구도·화질 설정" aria-label="구도·화질 설정">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rail-tune"/></svg>
+      </button>
+    </div>
+
+    <!-- ─────────── 뷰티(피부 보정) 드로어 · 리터칭 콘솔 ─────────── -->
+    <div class="beauty" id="beautyDrawer" aria-hidden="true">
+      <div class="beauty-panel" role="group" aria-label="피부 보정">
+        <div class="grip" aria-hidden="true"></div>
+        <div class="beauty-head">
+          <div class="beauty-cur">
+            <span class="kicker">SKIN · RETOUCH</span>
+            <div class="beauty-cur-row">
+              <span class="beauty-name" id="beautyName">매끈하게</span>
+              <span class="beauty-pct mono" id="beautyPct">50%</span>
+            </div>
+          </div>
+          <div class="beauty-btns">
+            <button class="beauty-chip" id="btnBeautyCompare" type="button" title="누르고 있는 동안 원본" aria-label="원본 비교">비교</button>
+            <button class="beauty-chip" id="btnBeautyReset" type="button" title="모든 보정을 0%로" aria-label="피부 보정 초기화">초기화</button>
+            <button class="beauty-x" id="btnBeautyClose" type="button" aria-label="뷰티 닫기">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rail-close"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="beauty-slider">
+          <span class="bs-ticks" aria-hidden="true"></span>
+          <input id="beautyRange" type="range" min="0" max="100" step="1" value="50" aria-label="보정 강도">
+        </div>
+
+        <div class="beauty-items" id="beautyItems">
+          <button class="bi" data-beauty="smooth" type="button" aria-pressed="false">
+            <span class="bi-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-beauty-smooth"/></svg></span>
+            <span class="bi-lb">매끈하게</span>
+            <span class="bi-val mono">50</span>
+            <span class="bar" aria-hidden="true"><i></i></span>
+          </button>
+          <button class="bi" data-beauty="tone" type="button" aria-pressed="false">
+            <span class="bi-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-beauty-tone"/></svg></span>
+            <span class="bi-lb">피부톤</span>
+            <span class="bi-val mono">40</span>
+            <span class="bar" aria-hidden="true"><i></i></span>
+          </button>
+          <button class="bi" data-beauty="wrinkle" type="button" aria-pressed="false">
+            <span class="bi-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-beauty-wrinkle"/></svg></span>
+            <span class="bi-lb">주름완화</span>
+            <span class="bi-val mono">30</span>
+            <span class="bar" aria-hidden="true"><i></i></span>
+          </button>
+          <button class="bi" data-beauty="glow" type="button" aria-pressed="false">
+            <span class="bi-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-beauty-glow"/></svg></span>
+            <span class="bi-lb">생기</span>
+            <span class="bi-val mono">30</span>
+            <span class="bar" aria-hidden="true"><i></i></span>
+          </button>
+          <button class="bi bi-shape" data-beauty="jaw" type="button" aria-pressed="false">
+            <span class="bi-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-beauty-jaw"/></svg></span>
+            <span class="bi-lb">얼굴라인</span>
+            <span class="bi-val mono">10</span>
+            <span class="bar" aria-hidden="true"><i></i></span>
+          </button>
+          <button class="bi bi-shape" data-beauty="eyes" type="button" aria-pressed="false">
+            <span class="bi-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-beauty-eyes"/></svg></span>
+            <span class="bi-lb">눈</span>
+            <span class="bi-val mono">8</span>
+            <span class="bar" aria-hidden="true"><i></i></span>
+          </button>
+          <button class="bi bi-shape" data-beauty="nose" type="button" aria-pressed="false">
+            <span class="bi-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-beauty-nose"/></svg></span>
+            <span class="bi-lb">코</span>
+            <span class="bi-val mono">8</span>
+            <span class="bar" aria-hidden="true"><i></i></span>
+          </button>
+          <button class="bi bi-shape" data-beauty="philtrum" type="button" aria-pressed="false">
+            <span class="bi-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-beauty-philtrum"/></svg></span>
+            <span class="bi-lb">인중</span>
+            <span class="bi-val mono">10</span>
+            <span class="bar" aria-hidden="true"><i></i></span>
+          </button>
+        </div>
+
+        <div class="beauty-presets" id="beautyPresets">
+          <span class="beauty-presets-lbl mono">PRESET</span>
+          <button class="bp" data-beauty-preset="off" type="button" aria-pressed="false">OFF</button>
+          <button class="bp" data-beauty-preset="natural" type="button" aria-pressed="false">자연스럽게</button>
+          <button class="bp" data-beauty-preset="daily" type="button" aria-pressed="false">데일리</button>
+          <button class="bp" data-beauty-preset="glass" type="button" aria-pressed="false">뽀샤시</button>
+        </div>
+
+        <div class="beauty-face" id="beautyFace" role="status" aria-live="polite">
+          <span class="bf-dot" aria-hidden="true"></span>
+          <span class="bf-tx" id="beautyFaceTx">얼굴 인식 준비됨 · 실시간 + 촬영 적용</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="vf-bottom">
+      <div class="timer-overlay" id="timerOverlay" hidden>
+        <span id="timerNum" class="mono">3</span>
+        <small>화면을 누르면 취소</small>
+      </div>
+      <!-- 가이드 힌트 바 (도크 바로 위) -->
+      <div class="hint-slot"><div class="hint" id="angleHint" hidden></div></div>
+    </div>
+
+    <!-- ─────────── 카메라 권한 게이트 ─────────── -->
+    <div class="cam-gate" id="camGate">
+      <img class="gate-bg" src="./assets/splash-lens-bg.webp" alt="" aria-hidden="true" decoding="async">
+      <div class="gate-veil" aria-hidden="true"></div>
+      <div class="gate-brand">
+        <div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-mark-logo"/></svg></div>
+        <div class="wm">HILLER<span>CAM</span></div>
+        <div class="sub mono">PRO SELFIE STUDIO · v1.9</div>
+      </div>
+      <div class="gate-card">
+        <div class="gate-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><use href="#i-tab-rear"/></svg>
+        </div>
+        <h2 id="gateTitle">카메라를 켜 주세요</h2>
+        <p id="gateMsg">전면 카메라로 실시간 구도 가이드를 띄웁니다.</p>
+        <button class="btn primary gate-cta" id="gateBtn" type="button">카메라 켜기</button>
+        <p class="gate-hint mono" id="gateHint">사진은 기기 안에서만 처리되고 서버로 전송되지 않습니다.</p>
+        <p class="gate-privacy">카메라 영상·사진·얼굴 랜드마크는 이 기기 안에서만 분석·보정됩니다. 계정 없이 동작하며, 사진은 저장·공유 버튼을 누를 때만 기기에 남습니다.</p>
+      </div>
+      <ul class="gate-first" id="gateFirst" hidden>
+        <li><b>남자 · 여자 · 후면</b> 탭으로 기준선이 바뀝니다</li>
+        <li><b>선 · 예시</b> 슬라이더로 예시 셀카를 겹쳐 보세요</li>
+        <li>촬영 후 <b>뷰티</b>로 피부·얼굴선 조정</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ─────────── 하단 도크 ─────────── -->
+  <div class="dock">
+    <div class="vf-chips" id="dockChips" hidden>
+      <button class="chip-app" id="btnInstallChip" type="button" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download"/></svg>
+        앱으로 설치
+      </button>
+      <button class="chip-app wait" id="btnIabMini" type="button" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"/></svg>
+        외부 브라우저로 열기
+      </button>
+    </div>
+
+    <div class="dial" aria-hidden="true"><div class="dial-ticks"></div></div>
+    <div class="dial-meta mono" aria-hidden="true"><span>PRESET · SELECT</span><span>HILLER CAM</span></div>
+
+    <div class="cam-bar">
+      <div class="chip-group ratio-seg" role="group" aria-label="화면 비율">
+        <button class="chip" data-ratio="3-4" type="button">3:4</button>
+        <button class="chip" data-ratio="9-16" type="button">9:16</button>
+        <button class="chip" data-ratio="1-1" type="button">1:1</button>
+      </div>
+      <span class="cam-sep" aria-hidden="true"></span>
+      <div class="chip-group zoom-seg" role="group" aria-label="렌즈 배율">
+        <button class="chip" data-zoom="0.6" type="button">0.6x</button>
+        <button class="chip" data-zoom="1" type="button">1x</button>
+        <button class="chip" data-zoom="1.5" type="button">1.5x</button>
+        <button class="chip" data-zoom="2" type="button">2x</button>
+      </div>
+    </div>
+
+    <div class="presets" id="presets"></div>
+
+    <div class="dock-row">
+      <div class="seg" role="tablist" aria-label="기준 선택">
+        <button class="seg-btn is-on" data-gender="man" type="button" role="tab">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tab-man"/></svg>남자
+        </button>
+        <button class="seg-btn" data-gender="woman" type="button" role="tab">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tab-woman"/></svg>여자
+        </button>
+        <button class="seg-btn" data-gender="rear" type="button" role="tab">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tab-rear"/></svg>후면
+        </button>
+      </div>
+      <label class="opacity-ctl">
+        <span class="opacity-lbl">선 · 예시</span>
+        <input id="opacity" type="range" min="0.2" max="1" step="0.05" value="0.85" aria-label="가이드라인 투명도">
+        <span class="mono val" id="opacityVal">85%</span>
+      </label>
+    </div>
+
+    <div class="shoot-row">
+      <button class="thumb" id="btnThumb" type="button" aria-label="최근 촬영 보기">
+        <img id="thumbImg" alt="" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tab-rear"/></svg>
+      </button>
+      <button class="shutter" id="btnShutter" type="button" aria-label="촬영">
+        <span class="shutter-ring" aria-hidden="true"></span>
+        <span class="shutter-face" aria-hidden="true"><span class="core"></span></span>
+      </button>
+      <button class="timer-chip" id="btnTimer" type="button" aria-label="타이머">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rail-timer"/></svg>
+        <span class="mono" id="timerLbl">OFF</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ─────────── 촬영 결과 시트 ─────────── -->
+<div class="sheet-wrap" id="shotWrap" aria-hidden="true">
+  <div class="sheet-bg" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="촬영 결과">
+    <div class="grabber" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <strong>촬영 결과</strong>
+      <button class="x" data-close type="button" aria-label="닫기">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rail-close"/></svg>
+      </button>
+    </div>
+    <div class="shot-frame"><img id="shotImg" alt="촬영한 사진"></div>
+    <div class="sheet-meta mono" id="shotMeta"></div>
+    <div class="review-card" id="reviewCard" hidden>
+      <div class="review-head"><span>실시간 구도 점수</span><b class="mono" id="reviewScore">--</b></div>
+      <p id="reviewText"></p>
+    </div>
+    <div class="coach-cta">
+      <p><b>찍은 뒤 진단은 셀카 코치에서</b><br>
+      이 앱은 찍는 순간의 가이드예요. 완성 사진 항목별 진단, 무드에 맞는 2026 트렌드 매칭, 뷰티 슬라이더 처방값, 다음 컷 재촬영 계획과 캐러셀 순서는 유료 코치가 맡아요.</p>
+      <button class="btn coach-btn" id="btnCoachDiag" type="button">이 사진 진단받기</button>
+    </div>
+    <button class="cmp-hold" id="btnShotCompare" type="button" aria-pressed="false" hidden>길게 누르면 보정 전 원본</button>
+    <label class="switch">
+      <input type="checkbox" id="chkGuideShot">
+      <span>가이드라인 포함해서 보기·저장</span>
+    </label>
+    <div class="btn-row">
+      <button class="btn primary" id="btnSave" type="button">사진 저장</button>
+      <button class="btn" id="btnShare" type="button">공유</button>
+    </div>
+    <button class="btn ghost" data-close type="button">계속 찍기</button>
+  </div>
+</div>
+
+<!-- ─────────── 구도·화질 기준 시트 ─────────── -->
+<div class="sheet-wrap" id="infoWrap" aria-hidden="true">
+  <div class="sheet-bg" data-close></div>
+  <div class="sheet tall" role="dialog" aria-modal="true" aria-label="구도 기준">
+    <div class="grabber" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <strong id="infoTitle">구도 기준</strong>
+      <button class="x" data-close type="button" aria-label="닫기">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rail-close"/></svg>
+      </button>
+    </div>
+
+    <div class="spec-grid" id="specGrid"></div>
+
+    <!-- 촬영 설정: 화질 · 미세 줌 · 비율 -->
+    <div class="cfg-block">
+      <div class="cfg-head"><span>촬영 화질</span><span class="mono" id="resNow">-</span></div>
+      <div class="chip-group" id="resChips" role="group" aria-label="촬영 화질">
+        <button class="chip" data-res="hd" type="button">표준 HD</button>
+        <button class="chip" data-res="fhd" type="button">고화질 FHD</button>
+        <button class="chip" data-res="uhd" type="button">초고화질 UHD</button>
+      </div>
+      <div class="cfg-head"><span>미세 줌 · 핀치</span><span class="mono" id="zoomNow">1.0x</span></div>
+      <input id="zoomFine" type="range" min="60" max="400" step="5" value="100" aria-label="미세 줌">
+      <p class="fine" id="zoomNote">가이드 화면을 두 손가락으로 벌려도 배율이 조절됩니다.</p>
+      <div class="cfg-head"><span>화각 · 잘림</span><span class="mono">4:3 풀센서</span></div>
+      <p class="fine" id="fovNote">3:4 프레임에 잘림 없이 담깁니다(가장 넓은 화각).</p>
+    </div>
+
+    <div class="tip-block" id="tipBlock">
+      <div class="tip-head"><span>실전 촬영 공식</span><span class="mono">SNS 리서치</span></div>
+      <ul class="tips" id="tips"></ul>
+    </div>
+
+    <div class="angle-box">
+      <div class="angle-box-row">
+        <span class="k">권장 폰 각도</span>
+        <span class="v mono" id="angleRange">-5° ~ +2°</span>
+      </div>
+      <div class="angle-box-row">
+        <span class="k">현재 측정</span>
+        <span class="v mono" id="angleNow">센서 꺼짐</span>
+      </div>
+      <p class="angle-note" id="angleNote">센서를 켜면 권장 범위에 들어올 때 가이드가 초록색으로 바뀝니다.</p>
+    </div>
+
+    <div class="check-head">
+      <span>촬영 전 자가 점검</span>
+      <span class="mono" id="checkScore">0 / 4</span>
+    </div>
+    <div class="checks" id="checks"></div>
+
+    <div class="tip-block">
+      <div class="tip-head"><span>인플루언서 공통 원칙</span><span class="mono">남 · 여</span></div>
+      <ul class="tips">
+        <li>머리 위 여백(헤드룸) 15~25%. 전신은 조금 더, 클로즈업은 최소로.</li>
+        <li>눈은 상단 3분할 선에. 인물은 정중앙보다 3분할선 쪽으로 살짝.</li>
+        <li>수평·수직은 1~2°도 허용하지 않기. 기둥·창틀 세로선에 맞추기.</li>
+        <li>주광은 창가 측광 45°, 얼굴은 정면 확산광. 광원이 아래에서 오면 절대 안 됩니다.</li>
+        <li>목·손목·허리·무릎·발목 같은 관절에서 자르지 않기.</li>
+        <li>손과 시선에 할 일 주기(주머니 엄지·컵·머리카락) + 한 자세로 연사 5~10장.</li>
+      </ul>
+      <p class="fine src">근거: Canon Korea · AVAseoul · Camera Grid · 두칭 · 마이폰생활연구소 · MERY · S-Photo · Lumelena · GQ/Cosmopolitan 아이돌 포즈 · Sumiko Eyears · X 사용자 팁 (2026-12 리서치)</p>
+    </div>
+
+    <div class="toggles">
+      <label class="switch"><input type="checkbox" id="tgGrid"><span>3분할 격자</span></label>
+      <label class="switch"><input type="checkbox" id="tgMirror"><span>좌우 반전</span></label>
+      <label class="switch"><input type="checkbox" id="tgFlipGuide"><span>가이드 방향 반전 (좌↔우)</span></label>
+      <label class="switch"><input type="checkbox" id="tgGuide"><span>촬영 사진에 가이드 포함</span></label>
+      <label class="switch"><input type="checkbox" id="tgGhost" checked><span>예시 셀카 고스트 겹쳐 보기</span></label>
+      <label class="switch"><input type="checkbox" id="tgCoach" checked><span>구도 코치 (실시간 점수·조명 진단)</span></label>
+      <label class="switch"><input type="checkbox" id="tgAutoShot"><span>자동 촬영 (점수 85 이상에서 안정되면)</span></label>
+    </div>
+    <div class="cfg-block coach-block">
+      <div class="cfg-head"><span>셀카 코치 (유료 진단)</span><span class="mono">COACH</span></div>
+      <p class="fine">무료 앱은 찍는 순간의 실시간 가이드·고스트·점수·자동 촬영·보정을 맡아요. 찍은 뒤 완성 사진 진단, 트렌드 매칭, 슬라이더 처방, 재촬영 계획, 캐러셀 순서 설계는 셀카 코치에서 받아요.</p>
+      <div class="btn-row"><button class="btn" id="btnCoachInfo" type="button">진단 요청 문구 복사</button></div>
+    </div>
+    <div class="cfg-block privacy-block">
+      <div class="cfg-head"><span>개인정보 안내</span><span class="mono">ON-DEVICE</span></div>
+      <p class="fine">사진은 기기 안에서만 처리되고 서버로 전송되지 않습니다. 얼굴 랜드마크 분석과 피부·얼굴형 보정도 기기 안에서 이뤄지며, 촬영한 사진은 저장·공유를 누를 때만 기기나 선택한 앱으로 나갑니다. 설정값(프리셋·보정 강도 등)은 이 브라우저에만 저장됩니다.</p>
+    </div>
+    <div class="cfg-block app-block">
+      <div class="cfg-head"><span>공유 · 홈 화면 추가</span><span class="mono" id="appMode">웹</span></div>
+      <div class="btn-row">
+        <button class="btn" id="btnShareApp2" type="button">친구에게 공유</button>
+        <button class="btn" id="btnInstall" type="button" hidden>앱으로 설치</button>
+      </div>
+      <p class="fine" id="iosInstallGuide" hidden>iPhone은 <b>사파리</b> 하단의 <b>공유</b> 버튼에서 <b>홈 화면에 추가</b>를 고르면 앱처럼 전체 화면으로 열립니다.</p>
+      <p class="fine" id="installNote">Android 크롬은 “앱으로 설치”가 뜨면 한 번에 설치되고, 홈 화면 아이콘으로 전체 화면 실행됩니다.</p>
+    </div>
+
+    <div class="btn-row col">
+      <button class="btn ghost" id="btnSensor2" type="button">기울기 센서 켜기</button>
+    </div>
+    <p class="fine">카메라와 기울기 센서는 HTTPS에서만 동작합니다. 촬영한 영상·사진은 기기 안에서만 처리되고 서버로 전송되지 않습니다.</p>
+  </div>
+</div>
+
+<!-- ─────────── 인앱 브라우저 안내 (카톡·인스타·네이버·라인 등) ─────────── -->
+<div class="iab" id="iab" hidden role="dialog" aria-modal="true" aria-labelledby="iabTitle">
+  <div class="iab-card">
+    <div class="iab-badge" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><use href="#i-external"/></svg>
+    </div>
+    <div class="iab-app mono" id="iabApp">IN-APP BROWSER</div>
+    <h2 id="iabTitle">인앱 브라우저로 열렸어요</h2>
+    <p id="iabMsg">여기서는 카메라 권한이 막히거나 사진 저장이 안 될 수 있어요. 외부 브라우저로 열면 바로 촬영됩니다.</p>
+    <button class="btn primary iab-go" id="iabOpen" type="button">크롬으로 열기</button>
+    <div class="iab-row">
+      <button class="btn" id="iabCopy" type="button">주소 복사</button>
+      <button class="btn ghost" id="iabStay" type="button">여기서 그냥 볼래요</button>
+    </div>
+    <button class="iab-alt" id="iabSamsung" type="button" hidden>삼성 인터넷으로 열기</button>
+    <ol class="iab-steps" id="iabSteps" hidden></ol>
+    <p class="iab-note" id="iabNote">자동으로 열리지 않으면 “주소 복사” 후 브라우저 주소창에 붙여넣어 주세요.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="./app.js?v=1.8.1"></script>
+</body>
+</html>
