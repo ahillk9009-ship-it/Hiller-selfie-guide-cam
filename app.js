@@ -1,4 +1,10 @@
 /* ─────────────────────────────────────────────────────────────
+   v2.0.0 · 2026-12-16 — 가이드 세이프 인셋(HUD·레일 밑으로 라벨·코너 마크가
+                       들어가 잘리던 문제 수정), 촬영 결과 시트 재구성(저장·공유를
+                       사진 바로 아래로 + 보정 전·후 분할 비교 슬라이더),
+                       프리셋 탐색(트렌드 배지 레이아웃 수정·스크롤 페이드·위치 카운터·
+                       활성 카드 자동 정렬), 후면 프리셋 인물/일상 탭,
+                       카메라 게이트 오류 문구 정리(원시 예외명 노출 제거)
    v1.8.1 · 2026-12-15 — 코치 다듬기(감점 곡선·지시 방향 문구·HUD 단계 색상·자동 촬영 히스테리시스/유예/연속 방지)
    v1.8.0 · 2026-12-15 — 구도 코치(랜드마크 실시간 점수·행동 지시·조명 진단·자동 촬영·촬영 후 리뷰),
                        개인정보 안내, 분석/오류 수집 훅(키 주입 시에만 전송)
@@ -1077,6 +1083,7 @@
     gender: ['man', 'woman', 'rear'].includes(savedGender) ? savedGender : 'man',
     prevGender: store.get('prevGender', 'man') === 'woman' ? 'woman' : 'man',
     idx: {},
+    rearRow: store.get('rearRow', '0') === '1' ? 1 : 0,   // v2.0.0 — 후면 인물/일상 탭
     opacity: clamp(Number(store.get('opacity', 0.85)) || 0.85, 0.2, 1),
     grid: store.get('grid', '0') === '1',
     mirror: store.get('mirror', savedGender === 'rear' ? '0' : '1') === '1',
@@ -1119,6 +1126,7 @@
     stream: null,
     shots: null,
     shotURL: null,
+    shotRawURL: '',      // v2.0.0 — 보정 전후 비교용 원본 미리보기 URL
     faceHit: null,     // 마지막 촬영에서 얼굴 라인 보정이 적용됐는지(null=시도 안 함)
     busy: false
   };
@@ -1131,13 +1139,14 @@
       'btnFlip', 'btnMirror', 'btnGrid', 'btnSensor', 'btnGhost', 'btnInfo', 'timerOverlay', 'timerNum',
       'beautySoft', 'beautyGlow', 'btnBeauty', 'beautyDrawer', 'beautyName', 'beautyPct', 'beautyRange',
       'beautyItems', 'beautyPresets', 'btnBeautyCompare', 'btnBeautyReset', 'btnBeautyClose',
-      'beautyFace', 'beautyFaceTx', 'shotBusy', 'shotBusyTx', 'btnShotCompare',
+      'beautyFace', 'beautyFaceTx', 'shotBusy', 'shotBusyTx',
+      'shotWrap', 'shotImg', 'shotImgBefore', 'shotStage', 'shotCmp', 'cmpRange', 'cmpPct',
+      'shotMeta', 'chkGuideShot', 'btnSave', 'btnShare', 'presetCount',
       'camGate', 'gateTitle', 'gateMsg', 'gateBtn', 'gateHint',
       'frame', 'pillCam', 'pillLens', 'zoomSuggest',
       'opacity', 'opacityVal', 'presets', 'btnThumb', 'thumbImg', 'btnShutter', 'btnTimer', 'timerLbl',
       'fovNote',
       'btnFlipGuide', 'resChips', 'resNow', 'zoomFine', 'zoomNow', 'zoomNote', 'tgFlipGuide',
-      'shotWrap', 'shotImg', 'shotMeta', 'chkGuideShot', 'btnSave', 'btnShare',
       'infoWrap', 'infoTitle', 'specGrid', 'angleRange', 'angleNow', 'angleNote', 'checkScore', 'checks',
       'tipBlock', 'tips',
       'tgGrid', 'tgMirror', 'tgGuide', 'tgGhost', 'btnSensor2', 'btnInstall', 'toast',
@@ -1207,9 +1216,21 @@
     /* 씬 좌표(3:4)는 예시 이미지·영상과 똑같은 슬라이스 크롭으로 보인다.
        라벨·프레임은 실제로 보이는 영역(box) 안쪽에 배치한다. */
     const vb = opts.box || { x: 0, y: 0, w: W, h: H };
-    const L = vb.x + vb.w * 0.05;
-    const R = vb.x + vb.w * 0.95;
-    const TP = vb.y + vb.h * 0.05;
+    /* v2.0.0 — 세이프 인셋: 미리보기에서 상단 HUD·우측 레일이 덮는 영역을 장면 좌표로
+       환산해 넘기면, 라벨·칩·코너 마크가 그 밖으로 나가지 않게 자동으로 민다.
+       저장 이미지(exported)에는 UI가 없으므로 적용하지 않는다. */
+    const SAFE = (!opts.exported && opts.safe) ? opts.safe : null;
+    const safeL = SAFE ? clamp(SAFE.l, 0, W) : 0;
+    const safeR = SAFE ? clamp(SAFE.r, 0, W) : W;
+    const safeT = SAFE ? Math.max(0, SAFE.t) : 0;
+    /* 좌우는 반전(flip) 후에도 세이프 박스 안에 머물도록 대칭 구간의 교집합을 쓴다 */
+    const L = SAFE
+      ? Math.max(vb.x + vb.w * 0.05, safeL, W - safeR)
+      : vb.x + vb.w * 0.05;
+    const R = SAFE
+      ? Math.min(vb.x + vb.w * 0.95, safeR, W - safeL)
+      : vb.x + vb.w * 0.95;
+    const TP = SAFE ? Math.max(vb.y + vb.h * 0.05, safeT) : vb.y + vb.h * 0.05;
     const BT = vb.y + vb.h * 0.95;
 
     const line = (x1, y1, x2, y2, o = {}) => {
@@ -1223,11 +1244,20 @@
       const size = o.size || fs;
       const anchor0 = o.anchor || 'start';
       /* 가이드 반전: x만 좌우로 뒤집고, 글자 방향은 살리기 위해 anchor 를 반대로 */
-      const px = flip ? W - x : x;
+      let px = flip ? W - x : x;
+      let py = y;
       const anchor = flip
         ? (anchor0 === 'start' ? 'end' : anchor0 === 'end' ? 'start' : anchor0)
         : anchor0;
-      lab.push(`<text x="${n(px)}" y="${n(y)}" text-anchor="${anchor}" fill="${o.color || col}" font-family="${o.mono ? mono : sans}" font-size="${n(size)}" font-weight="${o.weight || 700}" letter-spacing="${o.ls || '0.05em'}" stroke="#04070c" stroke-width="${n(Math.max(2, size * 0.2))}" stroke-linejoin="round" paint-order="stroke" opacity="${o.op != null ? o.op : 1}">${t}</text>`);
+      /* v2.0.0 — 세이프 인셋: 글자 폭을 고려해 좌우·상단 경계 안으로 민다 */
+      if (SAFE) {
+        const tw = textW(t, size);
+        if (anchor === 'start') px = Math.max(px, safeL + size * 0.35);
+        else if (anchor === 'end') px = Math.min(px, safeR - size * 0.35);
+        else px = clamp(px, safeL + tw / 2, Math.max(safeL + tw / 2, safeR - tw / 2));
+        if (py < safeT + size * 0.95) py = safeT + size * 0.95;
+      }
+      lab.push(`<text x="${n(px)}" y="${n(py)}" text-anchor="${anchor}" fill="${o.color || col}" font-family="${o.mono ? mono : sans}" font-size="${n(size)}" font-weight="${o.weight || 700}" letter-spacing="${o.ls || '0.05em'}" stroke="#04070c" stroke-width="${n(Math.max(2, size * 0.2))}" stroke-linejoin="round" paint-order="stroke" opacity="${o.op != null ? o.op : 1}">${t}</text>`);
     };
     const textW = (t, size) => {
       let w = 0;
@@ -1242,8 +1272,15 @@
       const size = o.size || fs;
       const w = o.w || (textW(t, size) + size * 1.1);
       const h = size * 1.68;
-      const ax = o.anchor === 'end' ? x - w : o.anchor === 'middle' ? x - w / 2 : x;
-      const ay = y - h * 0.74;
+      let ax = o.anchor === 'end' ? x - w : o.anchor === 'middle' ? x - w / 2 : x;
+      let ay = y - h * 0.74;
+      /* v2.0.0 — 뒤집힘을 적용한 뒤의 화면 사각형을 기준으로 세이프 박스 안으로 민다 */
+      if (SAFE) {
+        const f0 = flip ? W - (ax + w) : ax;
+        const fL = clamp(f0, safeL, Math.max(safeL, safeR - w));
+        ax = flip ? W - (fL + w) : fL;
+        if (ay < safeT) ay = safeT;
+      }
       out.push(`<rect x="${n(ax)}" y="${n(ay)}" width="${n(w)}" height="${n(h)}" rx="${n(size * 0.42)}" fill="rgba(4,7,12,.7)" stroke="rgba(255,255,255,.36)" stroke-width="${n(sw * 0.7)}" opacity="${o.op != null ? o.op : 1}"/>`);
       txt(ax + size * 0.6, ay + h * 0.69, t, { ...o, anchor: 'start', size, op: o.op != null ? o.op : 1 });
     };
@@ -1293,7 +1330,11 @@
           <line x1="${n(lx + r * 0.58)}" y1="${n(ly)}" x2="${n(lx + r * 0.82)}" y2="${n(ly)}"/>
         </g>
       </g>`);
-      txt(tx, ly + r + fs * 1.15, `☀ ${p.light.label}`, { anchor, size: fs * 0.95, color: '#fde047' });
+      /* v2.0.0 — 세이프 인셋에 막혀 라벨이 상단 첫 줄(칩 줄)로 올라오면
+         다른 칩과 붙으므로 한 줄 아래로 내린다 */
+      const lty0 = ly + r + fs * 1.15;
+      const lty = (SAFE && lty0 < safeT + fs * 2.1) ? safeT + fs * 2.35 : lty0;
+      txt(tx, lty, `☀ ${p.light.label}`, { anchor, size: fs * 0.95, color: '#fde047' });
     };
 
     /* 4. 헤드룸 밴드 */
@@ -1947,6 +1988,29 @@
     guideScaleRaf = requestAnimationFrame(step);
   }
 
+  /* v2.0.0 — 상단 HUD(코치 필 포함)와 우측 레일이 덮는 픽셀을 장면 좌표(720×960)로 환산.
+     HUD 높이는 코치 문구가 1줄↔2줄로 바뀔 때마다 달라지므로 렌더 시점에 직접 잰다. */
+  function guideSafeInset(W, H) {
+    const fr = el.frame ? el.frame.getBoundingClientRect() : null;
+    if (!fr || !fr.width || !fr.height) return null;
+    const s = Math.max(W / GUIDE_W, H / GUIDE_H);
+    const vb = guideBox(W, H);
+    const hud = document.querySelector('.hud-top');
+    const rail = document.querySelector('.rail');
+    let topPx = 0;
+    let rightPx = W;
+    if (hud) {
+      const r = hud.getBoundingClientRect();
+      topPx = Math.max(0, r.bottom - fr.top + 4);
+    }
+    if (rail) {
+      const r = rail.getBoundingClientRect();
+      const rl = r.left - fr.left - 6;
+      if (rl < W) rightPx = Math.max(120, rl);
+    }
+    return { l: vb.x, r: vb.x + rightPx / s, t: vb.y + topPx / s };
+  }
+
   function renderGuide() {
     layoutFrame();
     const W = el.frame ? el.frame.clientWidth : el.vf.clientWidth;
@@ -1956,7 +2020,8 @@
     el.guide.innerHTML = buildGuide(GUIDE_W, GUIDE_H, {
       box: guideBox(W, H),
       flip: guideFlipX(),
-      scale: 1
+      scale: 1,
+      safe: guideSafeInset(W, H)
     });
     el.guide.style.opacity = String(state.opacity);
     applyGuideScale(guideScaleNow);   // 다시 그린 직후에도 같은 배율을 유지
@@ -4941,24 +5006,53 @@
     paintCamInfo();
     syncZoomSuggest(p);
 
-    const cur = state.idx[state.gender] || 0;
+    const cur = clamp(state.idx[state.gender] || 0, 0, group().items.length - 1);
     const g = group();
     /* v1.7.0 — 프리셋 카드 아이콘: index.html 스프라이트(hiller-icons.svg)의 심볼을 참조한다 */
     const TREND_PRESETS = ['m-air', 'w-air', 'r-night', 'r-elevator', 'r-cafe-back'];
-    const chip = (it, i) => `
-      <button class="preset ${i === cur ? 'is-on' : ''}" data-preset="${i}" type="button">
+    const chip = (it, i) => {
+      const trend = TREND_PRESETS.includes(it.id);
+      return `
+      <button class="preset ${i === cur ? 'is-on' : ''} ${trend ? 'has-trend' : ''}" data-preset="${i}" type="button">
         <svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-${PRESET_ICON[it.id] || 'angle-front'}"/></svg>
-        <b>${it.title}</b><small>${it.sub}</small>${TREND_PRESETS.includes(it.id) ? '<span class="trend-badge">트렌드</span>' : ''}
+        <b>${it.title}</b><small>${it.sub}</small>${trend ? '<span class="trend-badge">트렌드</span>' : ''}
       </button>`;
+    };
+    /* v2.0.0 — 후면은 인물/일상 탭으로 한 줄만 보여 준다(도크 높이를 줄여 뷰파인더 확보).
+       앞면·여자는 기존처럼 한 줄 프리셋 행. */
     if (g.rows) {
-      el.presets.innerHTML = g.rows.map((row) => `
-        <div class="preset-row">
-          <span class="preset-tag">${row.label}</span>
-          ${row.items.map((i) => chip(g.items[i], i)).join('')}
-        </div>`).join('');
+      let rw = clamp(state.rearRow || 0, 0, g.rows.length - 1);
+      /* v2.0.0 — 선택된 프리셋이 속한 줄의 탭을 보여 준다(탭과 선택이 어긋나지 않게) */
+      if (!g.rows[rw].items.includes(cur)) {
+        const found = g.rows.findIndex((r) => r.items.includes(cur));
+        if (found >= 0) { rw = found; state.rearRow = rw; }
+      }
+      const row = g.rows[rw];
+      el.presets.innerHTML = `
+        <div class="row-tabs" role="tablist" aria-label="후면 상황 선택">
+          ${g.rows.map((r, ri) => `<button class="row-tab ${ri === rw ? 'is-on' : ''}" data-rear-row="${ri}" type="button" role="tab" aria-selected="${ri === rw}">${r.label} <i class="mono">${r.items.length}</i></button>`).join('')}
+        </div>
+        <div class="preset-row">${row.items.map((i) => chip(g.items[i], i)).join('')}</div>`;
     } else {
       el.presets.innerHTML = `<div class="preset-row">${g.items.map((it, i) => chip(it, i)).join('')}</div>`;
     }
+    $$('[data-rear-row]', el.presets).forEach((b) => {
+      b.addEventListener('click', () => {
+        const ri = Number(b.dataset.rearRow);
+        if (ri === state.rearRow) return;
+        state.rearRow = ri;
+        store.set('rearRow', String(ri));
+        /* 탭을 바꾸면 그 줄의 첫 프리셋을 선택해 가이드도 함께 바꾼다 */
+        const rowData = group().rows && group().rows[ri];
+        if (rowData && rowData.items.length && !rowData.items.includes(state.idx.rear || 0)) {
+          state.idx.rear = rowData.items[0];
+          store.set('idx.rear', state.idx.rear);
+          COACH.smooth = null; COACH.stableSince = 0; COACH.armed = false;
+          COACH.needBreak = false; COACH.hintKey = '';
+        }
+        render();
+      });
+    });
     $$('[data-preset]', el.presets).forEach((b) => {
       b.addEventListener('click', () => {
         state.idx[state.gender] = Number(b.dataset.preset);
@@ -4969,6 +5063,20 @@
         render();
       });
     });
+    /* v2.0.0 — 선택된 카드가 스크롤 밖에 있으면 행 가운데로 가져온다 */
+    const actCard = el.presets.querySelector('.preset.is-on');
+    if (actCard) {
+      const row = actCard.closest('.preset-row');
+      if (row) {
+        const ar = actCard.getBoundingClientRect();
+        const rr = row.getBoundingClientRect();
+        row.scrollLeft += (ar.left + ar.width / 2) - (rr.left + row.clientWidth / 2);
+      }
+    }
+    if (el.presetCount) {
+      const pad2 = (v) => String(v).padStart(2, '0');
+      el.presetCount.textContent = `${pad2(cur + 1)} / ${pad2(g.items.length)}`;
+    }
 
     el.opacity.value = String(state.opacity);
     el.opacityVal.textContent = Math.round(state.opacity * 100) + '%';
@@ -5336,14 +5444,22 @@
     error: ['카메라를 열지 못했습니다', '잠시 후 다시 시도해 주세요.', '다시 시도', '']
   };
 
+  /* v2.0.0 — 원시 예외명([NotFoundError: ...])을 화면에 노출하지 않는다.
+     사용자에게는 GATE 문구만 보여 주고, 기술 정보는 이벤트 로그로만 남긴다. */
   function gate(kind, detail, err) {
     const g = GATE[kind] || GATE.error;
     el.gateTitle.textContent = g[0];
-    const errText = err ? ` [${err.name || 'Error'}: ${err.message || ''}]` : '';
-    el.gateMsg.textContent = (detail || g[1]) + errText;
+    el.gateMsg.textContent = detail || g[1];
     el.gateBtn.textContent = g[2];
     el.gateHint.textContent = g[3];
     el.camGate.hidden = false;
+    if (err) {
+      track('camera_error', {
+        kind,
+        name: String((err && err.name) || 'Error'),
+        message: String((err && err.message) || '').slice(0, 120)
+      });
+    }
   }
 
   function hideGate() { el.camGate.hidden = true; }
@@ -6414,6 +6530,9 @@
       beauty: beautySum() > 0,
       face: state.faceHit
     };
+    /* v2.0.0 — 새 촬영이면 보정 전 비교용 URL도 새로 만든다 */
+    if (state.shotRawURL) { URL.revokeObjectURL(state.shotRawURL); state.shotRawURL = ''; }
+    SHOTCMP.val = 55;
     flashView();
     beep(1480, 0.05);
     if (navigator.vibrate) { try { navigator.vibrate(24); } catch (e) {} }
@@ -6583,8 +6702,26 @@
   }
 
   /* ── 촬영 결과 ────────────────────────────────────────────── */
-  /* 촬영 결과 원본 비교 — 누르고 있는 동안만 보정 전 사진 */
   let shotSeq = 0;
+  /* v2.0.0 — 보정 전·후 분할 비교: 슬라이더 값(%)이 원본이 보이는 비율.
+     0% = 보정 후만, 100% = 보정 전만. 결과를 열면 55%로 시작해 차이를 바로 보여 준다. */
+  const SHOTCMP = { val: 55 };
+
+  function blobURL(canvas, q) {
+    return new Promise((resolve) => {
+      canvas.toBlob((blob) => {
+        resolve(blob ? URL.createObjectURL(blob) : canvas.toDataURL('image/jpeg', q));
+      }, 'image/jpeg', q);
+    });
+  }
+
+  function paintCmp() {
+    const fr = el.shotStage ? el.shotStage.closest('.shot-frame') : null;
+    if (!fr) return;
+    fr.style.setProperty('--split', `${n1(SHOTCMP.val)}%`);
+    if (el.cmpRange && document.activeElement !== el.cmpRange) el.cmpRange.value = String(Math.round(SHOTCMP.val));
+    if (el.cmpPct) el.cmpPct.textContent = `${Math.round(SHOTCMP.val)}%`;
+  }
 
   /* 가이드 포함본은 첨 유도 생성 — 12MP 캔버스를 하나라도 덜 들고 있게 */
   async function pickShot() {
@@ -6609,29 +6746,40 @@
     return { text: `저화질 · 영상 프레임${at}에서 저장`, low: true };
   }
 
-  async function showShot(useRaw) {
+  async function showShot() {
     if (!state.shots) return;
     const seq = ++shotSeq;
-    const raw = !!useRaw && !!state.shots.raw;
-    const c = raw ? state.shots.raw : await pickShot();
+    const c = await pickShot();
     if (!c || seq !== shotSeq) return;
     const q = stillQuality(c.width, c.height);
-    /* 미리보기용 썸네일 — 저장은 0.97 원본 품질 */
-    const blob = await new Promise((r) => c.toBlob(r, 'image/jpeg', 0.95));
-    if (seq !== shotSeq) return;   // 비교 버튼을 빠르게 눌렀다 뗘도 마지막 요청만 반영
+    /* 미리보기용 — 저장은 0.97 원본 품질 */
+    const cleanURL = await blobURL(c, 0.92);
+    if (seq !== shotSeq) {
+      if (cleanURL.indexOf('blob:') === 0) URL.revokeObjectURL(cleanURL);
+      return;   // 그사이 새 요청이 오면 마지막 요청만 반영
+    }
     if (state.shotURL) URL.revokeObjectURL(state.shotURL);
-    state.shotURL = blob ? URL.createObjectURL(blob) : c.toDataURL('image/jpeg', 0.95);
-    el.shotImg.src = state.shotURL;
-    el.shotMeta.textContent = `${c.width} × ${c.height} · JPEG · ${raw
-      ? '보정 전 원본'
-      : `가이드 ${el.chkGuideShot.checked ? '포함' : '없음'}`}${q.text ? ` · ${q.text}` : ''}`;
+    state.shotURL = cleanURL;
+    el.shotImg.src = cleanURL;
+    /* 보정이 실제로 적용된 사진만 보정 전 원본과 비교할 수 있다 */
+    const canCmp = !!(state.shots.raw && state.shots.beauty);
+    if (canCmp) {
+      if (!state.shotRawURL) {
+        state.shotRawURL = await blobURL(state.shots.raw, 0.82);
+        if (seq !== shotSeq) return;
+      }
+      el.shotImgBefore.src = state.shotRawURL;
+    } else if (state.shotRawURL) {
+      URL.revokeObjectURL(state.shotRawURL);
+      state.shotRawURL = '';
+    }
+    if (el.shotCmp) el.shotCmp.hidden = !canCmp;
+    const fr = el.shotStage ? el.shotStage.closest('.shot-frame') : null;
+    if (fr) fr.classList.toggle('cmp-on', canCmp);
+    paintCmp();
+    el.shotMeta.textContent = `${c.width} × ${c.height} · JPEG · 가이드 ${el.chkGuideShot.checked ? '포함' : '없음'}${q.text ? ` · ${q.text}` : ''}`;
     el.shotMeta.dataset.low = q.low ? '1' : '0';
     paintReview();
-    if (el.btnShotCompare) {
-      el.btnShotCompare.hidden = !(state.shots.raw && state.shots.beauty);
-      el.btnShotCompare.classList.toggle('is-active', raw);
-      el.btnShotCompare.setAttribute('aria-pressed', String(raw));
-    }
   }
 
   function stamp() {
@@ -6835,22 +6983,34 @@
       });
     }
 
-    /* 촬영 결과: 누르고 있는 동안 보정 전 원본 */
-    if (el.btnShotCompare) {
-      el.btnShotCompare.addEventListener('pointerdown', (e) => {
-        e.preventDefault();
-        try { el.btnShotCompare.setPointerCapture(e.pointerId); } catch (err) { /* 구형 브라우저 */ }
-        showShot(true);
+    /* v2.0.0 — 촬영 결과: 보정 전·후 분할 비교 슬라이더(사진 위 드래그도 가능) */
+    if (el.cmpRange) {
+      el.cmpRange.addEventListener('input', () => {
+        SHOTCMP.val = clamp(Number(el.cmpRange.value) || 0, 0, 100);
+        paintCmp();
       });
-      ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((ev) => {
-        el.btnShotCompare.addEventListener(ev, () => showShot(false));
+    }
+    if (el.shotStage) {
+      let cmpDrag = false;
+      const cmpFromX = (x) => {
+        const r = el.shotStage.getBoundingClientRect();
+        if (!r.width) return;
+        SHOTCMP.val = Math.round(clamp((x - r.left) / r.width, 0, 1) * 100);
+        paintCmp();
+      };
+      el.shotStage.addEventListener('pointerdown', (e) => {
+        const fr = el.shotStage.closest('.shot-frame');
+        if (!fr || !fr.classList.contains('cmp-on')) return;
+        e.preventDefault();   // 이미지 기본 드래그(고스팅) 방지
+        cmpDrag = true;
+        cmpFromX(e.clientX);
       });
-      el.btnShotCompare.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showShot(true); }
+      el.shotStage.addEventListener('dragstart', (e) => e.preventDefault());
+      /* 포인터가 사진 밖으로 나가도 끌기를 이어간다 */
+      window.addEventListener('pointermove', (e) => { if (cmpDrag) cmpFromX(e.clientX); });
+      ['pointerup', 'pointercancel'].forEach((ev) => {
+        window.addEventListener(ev, () => { cmpDrag = false; });
       });
-      el.btnShotCompare.addEventListener('keyup', () => showShot(false));
-      el.btnShotCompare.addEventListener('blur', () => showShot(false));
-      el.btnShotCompare.addEventListener('contextmenu', (e) => e.preventDefault());
     }
 
     /* 원본 비교: 누르고 있는 동안만 필터 OFF (터치·마우스·키보드) */
@@ -6943,6 +7103,9 @@
     if ('ResizeObserver' in window) {
       const ro = new ResizeObserver(() => renderGuide());
       ro.observe(el.vf);
+      /* v2.0.0 — 코치 문구가 1줄↔2줄로 바뀌면 HUD 높이가 달라져 세이프 인셋도 다시 계산 */
+      const hud = document.querySelector('.hud-top');
+      if (hud) ro.observe(hud);
     } else {
       window.addEventListener('resize', renderGuide);
     }
@@ -7290,6 +7453,9 @@
     toggleBeauty,
     applyBeautyPreset,
     showShot,
+    shotCmp: SHOTCMP,
+    paintCmp,
+    guideSafeInset,
     /* v1.5.0 얼굴 라인 */
     ensureFaceLandmarker,
     applyFaceShape,

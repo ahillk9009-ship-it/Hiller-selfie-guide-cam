@@ -1,5 +1,10 @@
 /* ─────────────────────────────────────────────────────────────
-   HILLER CAM · v1.7.0 — 2026-12-15
+   HILLER CAM · v2.0.0 — 2026-12-16
+   v2.0.0 — 가이드 세이프 인셋(HUD·레일 밑으로 라벨·코너 마크가 들어가지 않게),
+            촬영 결과 시트 재구성(저장·공유 상단 전진 + 보정 전·후 분할 비교 슬라이더),
+            프리셋 탐색(트렌드 배지 수정·스크롤 페이드·위치 카운터·활성 카드 자동 정렬),
+            후면 프리셋 인물/일상 탭(도크 높이 절약)
+   v1.7.0 — 2026-12-15
    프로 카메라 UI 적용: 브러시드 티타늄 + 다크 글래스, 앰버 #E9A94A 포인트,
    아날로그 눈금 다이얼, 3중 메탈릭 셔터, 24×24 라인 아이콘,
    스킨(앰버)·얼굴형(시안) 4×2 뷰티 콘솔.
@@ -810,11 +815,17 @@ body[data-gender="rear"] .rb.is-on {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
   margin: 0 1px -2px;
   font-size: 8px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--hk-txt-3);
+}
+.dial-count {
+  color: var(--ui-hi);
+  letter-spacing: 0.12em;
+  opacity: 0.92;
 }
 
 .dock-row {
@@ -997,8 +1008,48 @@ input[type="range"]::-moz-range-thumb {
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
   padding-bottom: 2px;
+  /* v2.0.0 — 오른쪽 끝 페이드로 '더 있다'는 신호를 준다 */
+  -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 22px), transparent 100%);
+  mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 22px), transparent 100%);
 }
 .preset-row::-webkit-scrollbar { display: none; }
+
+/* v2.0.0 — 후면 인물/일상 탭 */
+.row-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.row-tab {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 11px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--hk-txt-3);
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: color 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+}
+.row-tab i {
+  font-style: normal;
+  font-size: 7.5px;
+  letter-spacing: 0.06em;
+  opacity: 0.72;
+}
+.row-tab.is-on {
+  color: #0b0d10;
+  border-color: transparent;
+  font-weight: 650;
+  background: linear-gradient(180deg, #b6e9f2, #5cbccb);
+  box-shadow: 0 3px 10px rgba(143, 215, 224, 0.24);
+}
 
 .preset-tag {
   flex: 0 0 auto;
@@ -1092,6 +1143,26 @@ input[type="range"]::-moz-range-thumb {
   border-radius: 2px;
   background: linear-gradient(90deg, transparent, var(--ui), transparent);
 }
+/* v2.0.0 — 트렌드 배지는 카드 모서리에 고정(그리드 흐름에서 분리해 세로 글자로 깨지던 버그 수정) */
+.preset .trend-badge {
+  position: absolute;
+  right: 7px;
+  bottom: 6px;
+  margin: 0;
+  padding: 1px 5px;
+  border-radius: 999px;
+  font-family: var(--hk-sans);
+  font-size: 7.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: var(--ui-hi);
+  background: color-mix(in srgb, var(--ui) 16%, rgba(4, 7, 12, 0.82));
+  border: 1px solid color-mix(in srgb, var(--ui) 46%, transparent);
+  pointer-events: none;
+}
+.preset.has-trend small { padding-right: 34px; }
 body[data-gender="rear"] .preset.is-on {
   background: linear-gradient(180deg, rgba(16, 46, 54, 0.6), rgba(6, 14, 17, 0.82));
 }
@@ -1414,20 +1485,115 @@ body[data-gender="rear"] .preset.is-on {
   overflow: hidden;
   background: #05070a;
   border: 1px solid var(--hk-line);
-  min-height: 260px;
-  max-height: 52dvh;
+  min-height: 200px;
+  max-height: 40dvh;
   display: grid;
   place-items: center;
   align-content: center;
 }
-.shot-frame img {
-  width: 100%;
+/* v2.0.0 — 사진과 '보정 전' 레이어가 정확히 겹치는 스테이지.
+   저장·공유 버튼이 첫 화면에 들어오도록 사진 높이를 40dvh로 낮췄다. */
+.shot-stage {
+  position: relative;
+  display: block;
+  line-height: 0;
+  max-height: 40dvh;
+  touch-action: pan-y;
+}
+.shot-stage img {
+  width: auto;
   height: auto;
-  max-height: 52dvh;
+  max-width: 100%;
+  max-height: 40dvh;
   object-fit: contain;
   object-position: center;
   display: block;
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
+.shot-stage .shot-before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  opacity: 0;
+  pointer-events: none;
+  clip-path: inset(0 calc(100% - var(--split, 50%)) 0 0);
+  transition: opacity 0.12s ease;
+}
+.shot-frame.cmp-on .shot-before { opacity: 1; }
+.cmp-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--split, 50%);
+  width: 2px;
+  margin-left: -1px;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35), 0 0 10px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s ease;
+}
+.cmp-divider::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: rgba(8, 10, 14, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+}
+.shot-frame.cmp-on .cmp-divider { opacity: 1; }
+.cmp {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px 8px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--ui) 30%, var(--hk-line));
+  background: var(--ui-soft);
+}
+.cmp[hidden] { display: none; }
+.cmp-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 650;
+  color: var(--hk-txt-2);
+}
+.cmp-head b {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ui-hi);
+}
+.cmp input[type="range"] {
+  width: 100%;
+  height: 28px;
+}
+.cmp input[type="range"]::-webkit-slider-thumb {
+  width: 20px;
+  height: 20px;
+  margin-top: -8.5px;
+  background: radial-gradient(circle at 50% 32%, #fff, #d8cfbf 78%);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.7), 0 0 0 3px color-mix(in srgb, var(--ui) 30%, transparent);
+}
+.cmp-foot {
+  display: flex;
+  justify-content: space-between;
+  font-size: 8px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--hk-txt-3);
+}
+.shot-actions { margin-top: 2px; }
 .sheet-meta {
   font-size: 9.5px;
   letter-spacing: 0.02em;
@@ -2186,31 +2352,7 @@ body[data-gender="rear"] .sheet .btn.primary {
 }
 @keyframes shot-spin { to { transform: rotate(360deg); } }
 
-/* 촬영 결과 — 길게 눌러 보정 전 원본 */
-.cmp-hold {
-  width: 100%;
-  padding: 9px 12px;
-  border-radius: 11px;
-  border: 1px dashed rgba(255, 255, 255, 0.22);
-  background: rgba(255, 255, 255, 0.04);
-  color: rgba(255, 255, 255, 0.78);
-  font-family: inherit;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  -webkit-user-select: none;
-  user-select: none;
-  -webkit-touch-callout: none;
-  touch-action: manipulation;
-  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
-}
-.cmp-hold[hidden] { display: none; }
-.cmp-hold.is-active {
-  border-style: solid;
-  border-color: var(--hk-amber);
-  background: rgba(233, 169, 74, 0.14);
-  color: var(--hk-amber-hi);
-}
+/* ── v2.0.0 비교 토글 (구 v1.9.3 길게 누르기 버튼은 분할 슬라이더로 대체) ── */
 
 /* ── 토스트 ────────────────────────────────────────────────── */
 .toast {
@@ -2468,6 +2610,4 @@ body[data-gender="rear"] .sheet .btn.primary {
 .coach-cta p { margin: 0 0 10px; font-size: 12.5px; line-height: 1.6; color: var(--hk-txt-2); }
 .coach-cta b { color: var(--hk-txt); }
 .coach-btn { width: 100%; }
-.trend-badge { display: inline-block; margin-top: 3px; padding: 1px 6px; border-radius: 999px;
-  font-size: 9.5px; font-weight: 700; letter-spacing: .02em;
-  color: var(--hk-amber-hi); border: 1px solid rgba(255,255,255,.22); }
+/* v2.0.0 — 트렌드 배지는 카드용 규칙(.preset .trend-badge)으로 이동 */

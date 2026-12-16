@@ -33,7 +33,7 @@
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
-<link rel="stylesheet" href="./styles.css?v=1.9.3">
+<link rel="stylesheet" href="./styles.css?v=2.0.0">
 </head>
 <body data-gender="man" data-ratio="3-4">
 
@@ -371,7 +371,7 @@
       <div class="gate-brand">
         <div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-mark-logo"/></svg></div>
         <div class="wm">HILLER<span>CAM</span></div>
-        <div class="sub mono">PRO SELFIE STUDIO · v1.9</div>
+        <div class="sub mono">PRO SELFIE STUDIO · v2.0</div>
       </div>
       <div class="gate-card">
         <div class="gate-ico" aria-hidden="true">
@@ -405,7 +405,7 @@
     </div>
 
     <div class="dial" aria-hidden="true"><div class="dial-ticks"></div></div>
-    <div class="dial-meta mono" aria-hidden="true"><span>PRESET · SELECT</span><span>HILLER CAM</span></div>
+    <div class="dial-meta mono" aria-hidden="true"><span>PRESET · SELECT</span><span class="dial-count" id="presetCount">01 / 08</span><span>HILLER CAM</span></div>
 
     <div class="cam-bar">
       <div class="chip-group ratio-seg" role="group" aria-label="화면 비율">
@@ -471,27 +471,38 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rail-close"/></svg>
       </button>
     </div>
-    <div class="shot-frame"><img id="shotImg" alt="촬영한 사진"></div>
+    <div class="shot-frame">
+      <div class="shot-stage" id="shotStage">
+        <img id="shotImg" alt="촬영한 사진" draggable="false">
+        <img id="shotImgBefore" class="shot-before" alt="" aria-hidden="true" draggable="false">
+        <span class="cmp-divider" id="cmpDivider" aria-hidden="true"></span>
+      </div>
+    </div>
     <div class="sheet-meta mono" id="shotMeta"></div>
+    <!-- v2.0.0 — 저장·공유를 사진 바로 아래로 전진 배치 -->
+    <div class="btn-row shot-actions">
+      <button class="btn primary" id="btnSave" type="button">사진 저장</button>
+      <button class="btn" id="btnShare" type="button">공유</button>
+    </div>
+    <button class="btn ghost" data-close type="button">계속 찍기</button>
+    <div class="cmp" id="shotCmp" hidden>
+      <div class="cmp-head"><span>보정 전 · 후 비교</span><b class="mono" id="cmpPct">50%</b></div>
+      <input id="cmpRange" type="range" min="0" max="100" step="1" value="50" aria-label="보정 전후 비교">
+      <div class="cmp-foot mono"><span>보정 전</span><span>보정 후</span></div>
+    </div>
     <div class="review-card" id="reviewCard" hidden>
       <div class="review-head"><span>실시간 구도 점수</span><b class="mono" id="reviewScore">--</b></div>
       <p id="reviewText"></p>
     </div>
+    <label class="switch">
+      <input type="checkbox" id="chkGuideShot">
+      <span>가이드라인 포함해서 보기·저장</span>
+    </label>
     <div class="coach-cta">
       <p><b>찍은 뒤 진단은 셀카 코치에서</b><br>
       이 앱은 찍는 순간의 가이드예요. 완성 사진 항목별 진단, 무드에 맞는 2026 트렌드 매칭, 뷰티 슬라이더 처방값, 다음 컷 재촬영 계획과 캐러셀 순서는 유료 코치가 맡아요.</p>
       <button class="btn coach-btn" id="btnCoachDiag" type="button">이 사진 진단받기</button>
     </div>
-    <button class="cmp-hold" id="btnShotCompare" type="button" aria-pressed="false" hidden>길게 누르면 보정 전 원본</button>
-    <label class="switch">
-      <input type="checkbox" id="chkGuideShot">
-      <span>가이드라인 포함해서 보기·저장</span>
-    </label>
-    <div class="btn-row">
-      <button class="btn primary" id="btnSave" type="button">사진 저장</button>
-      <button class="btn" id="btnShare" type="button">공유</button>
-    </div>
-    <button class="btn ghost" data-close type="button">계속 찍기</button>
   </div>
 </div>
 
@@ -617,6 +628,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="./app.js?v=1.9.3"></script>
+<script src="./app.js?v=2.0.0"></script>
 </body>
 </html>
