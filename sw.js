@@ -3,7 +3,7 @@
    얼굴 인식(MediaPipe) CDN 파일은 한 번 받으면 따로 캐시해 두어,
    다음부터는 오프라인에서도 얼굴 라인 보정이 돕니다. */
 
-const VERSION = 'v2.1.0';
+const VERSION = 'v2.2.0';
 const CACHE = `selfie-guide-${VERSION}`;
 const FACE_CACHE = 'face-assets-v1';   // 버전이 올라가도 지우지 않는다(모델 3.7MB 재다운로드 방지)
 const FACE_HOSTS = [
